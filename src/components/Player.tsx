@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import YouTube from 'react-youtube';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ListPlus } from 'lucide-react';
+import { ArrowLeft, PlaylistPlus } from 'iconoir-react';
+import { Pause as PauseSolid, Play as PlaySolid } from 'iconoir-react/solid';
 import Controls, { type RepeatMode } from './Controls';
 import ProgressBar from './ProgressBar';
 import Queue from './Queue';
@@ -437,8 +438,8 @@ export default function Player({ playlistId, onBack }: Props) {
           className="group flex items-center gap-2 text-faint transition-colors duration-150 hover:text-paper"
         >
           <ArrowLeft
-            size={12}
-            strokeWidth={1.75}
+            width={12} height={12}
+            strokeWidth={1.8}
             aria-hidden="true"
             className="transition-transform duration-200 ease-swiss group-hover:-translate-x-1"
           />
@@ -475,8 +476,15 @@ export default function Player({ playlistId, onBack }: Props) {
           )}
         </div>
 
-        {/* artwork */}
-        <div className="relative mt-5 aspect-square w-full overflow-hidden border border-line bg-surface">
+        {/* artwork — doubles as a play/pause button */}
+        <button
+          type="button"
+          onClick={togglePlay}
+          disabled={!currentVideoId}
+          aria-label={isPlaying ? 'Pause' : 'Play'}
+          className="group relative mt-5 block aspect-square w-full cursor-pointer overflow-hidden border border-line bg-surface
+                     outline-none focus-visible:border-accent disabled:cursor-default"
+        >
           <AnimatePresence initial={false}>
             {currentVideoId && !thumbFailed ? (
               <motion.img
@@ -501,7 +509,26 @@ export default function Player({ playlistId, onBack }: Props) {
               </div>
             )}
           </AnimatePresence>
-        </div>
+
+          {/* hover / focus hint: what a click will do */}
+          {currentVideoId && (
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0
+                         transition-opacity duration-200 ease-swiss
+                         group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              <span className="absolute inset-0 bg-ink opacity-35" />
+              <span className="relative flex h-14 w-14 items-center justify-center bg-accent text-ink">
+                {isPlaying ? (
+                  <PauseSolid width={22} height={22} />
+                ) : (
+                  <PlaySolid width={22} height={22} className="translate-x-px" />
+                )}
+              </span>
+            </span>
+          )}
+        </button>
 
         {/* track info — title block, with the save action beside it */}
         <div className="mt-5 flex min-h-[3.25rem] items-start gap-2">
@@ -535,7 +562,7 @@ export default function Player({ playlistId, onBack }: Props) {
                        transition-colors duration-150 hover:text-paper
                        disabled:pointer-events-none disabled:text-ghost"
           >
-            <ListPlus size={14} strokeWidth={1.75} aria-hidden="true" />
+            <PlaylistPlus width={14} height={14} strokeWidth={1.8} aria-hidden="true" />
           </button>
         </div>
 

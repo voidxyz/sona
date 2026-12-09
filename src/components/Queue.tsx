@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { NavArrowDown } from 'iconoir-react';
 import { getThumbnail } from '../utils/youtube';
 
 interface VideoMeta {
@@ -35,9 +35,9 @@ export default function Queue({ open, onToggle, upcomingIds, meta, onJump }: Pro
           <span className="font-mono text-meta tabular-nums text-muted">
             {String(upcomingIds.length).padStart(2, '0')}
           </span>
-          <ChevronDown
-            size={12}
-            strokeWidth={1.75}
+          <NavArrowDown
+            width={12} height={12}
+            strokeWidth={1.8}
             aria-hidden="true"
             className={`text-faint transition-transform duration-200 ease-swiss group-hover:text-paper
               ${open ? 'rotate-180' : ''}`}

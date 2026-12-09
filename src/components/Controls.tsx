@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, Repeat1, Volume2, VolumeX,
-} from 'lucide-react';
+import { Repeat, RepeatOnce, Shuffle, SkipNext, SkipPrev, SoundHigh, SoundOff } from 'iconoir-react';
+import { Pause as PauseSolid, Play as PlaySolid } from 'iconoir-react/solid';
 import Rail from './Rail';
 
 export type RepeatMode = 'off' | 'one' | 'all';
@@ -118,11 +117,11 @@ export default function Controls({
           pressed={shuffle}
           active={shuffle}
         >
-          <Shuffle size={15} strokeWidth={1.75} aria-hidden="true" />
+          <Shuffle width={15} height={15} strokeWidth={1.8} aria-hidden="true" />
         </GhostBtn>
 
         <GhostBtn onClick={onPrev} label="Previous track">
-          <SkipBack size={18} strokeWidth={1.75} aria-hidden="true" />
+          <SkipPrev width={18} height={18} strokeWidth={1.8} aria-hidden="true" />
         </GhostBtn>
 
         {/* The one filled block in the whole interface */}
@@ -135,12 +134,10 @@ export default function Controls({
                      transition-[filter] duration-200 hover:brightness-110"
         >
           {isPlaying ? (
-            <Pause size={19} strokeWidth={2} fill="currentColor" aria-hidden="true" />
+            <PauseSolid width={19} height={19} aria-hidden="true" />
           ) : (
-            <Play
-              size={19}
-              strokeWidth={2}
-              fill="currentColor"
+            <PlaySolid
+              width={19} height={19}
               aria-hidden="true"
               className="translate-x-px"
             />
@@ -148,7 +145,7 @@ export default function Controls({
         </motion.button>
 
         <GhostBtn onClick={onNext} label="Next track">
-          <SkipForward size={18} strokeWidth={1.75} aria-hidden="true" />
+          <SkipNext width={18} height={18} strokeWidth={1.8} aria-hidden="true" />
         </GhostBtn>
 
         <GhostBtn
@@ -158,9 +155,9 @@ export default function Controls({
           active={repeat !== 'off'}
         >
           {repeat === 'one' ? (
-            <Repeat1 size={15} strokeWidth={1.75} aria-hidden="true" />
+            <RepeatOnce width={15} height={15} strokeWidth={1.8} aria-hidden="true" />
           ) : (
-            <Repeat size={15} strokeWidth={1.75} aria-hidden="true" />
+            <Repeat width={15} height={15} strokeWidth={1.8} aria-hidden="true" />
           )}
         </GhostBtn>
       </div>
@@ -176,9 +173,9 @@ export default function Controls({
           className="flex h-6 items-center gap-2 text-faint transition-colors duration-150 hover:text-paper"
         >
           {volume === 0 ? (
-            <VolumeX size={13} strokeWidth={1.75} aria-hidden="true" />
+            <SoundOff width={13} height={13} strokeWidth={1.8} aria-hidden="true" />
           ) : (
-            <Volume2 size={13} strokeWidth={1.75} aria-hidden="true" />
+            <SoundHigh width={13} height={13} strokeWidth={1.8} aria-hidden="true" />
           )}
           <span className="label">Vol</span>
         </button>

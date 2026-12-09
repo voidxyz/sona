@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { X } from 'lucide-react';
+import { Xmark } from 'iconoir-react';
 import type { Toast } from '../hooks/useToast';
 
 interface Props {
@@ -37,7 +37,7 @@ export default function ToastContainer({ toasts, onRemove }: Props) {
               aria-label="Dismiss notification"
               className="-mr-1 flex h-7 w-7 items-center justify-center text-ghost transition-colors duration-150 hover:text-paper"
             >
-              <X size={13} strokeWidth={1.75} aria-hidden="true" />
+              <Xmark width={13} height={13} strokeWidth={1.8} aria-hidden="true" />
             </button>
           </motion.div>
         ))}

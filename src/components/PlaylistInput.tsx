@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'iconoir-react';
 import { extractPlaylistId } from '../utils/youtube';
 import { storage, type RecentPlaylist } from '../utils/storage';
 import { rememberPlaylist } from '../utils/recents';
@@ -123,8 +123,8 @@ export default function PlaylistInput({ onSubmit }: Props) {
                 Start playback
               </span>
               <ArrowRight
-                size={14}
-                strokeWidth={2.25}
+                width={14} height={14}
+                strokeWidth={2}
                 aria-hidden="true"
                 className="transition-transform duration-200 ease-swiss group-hover:translate-x-1"
               />
@@ -159,8 +159,8 @@ export default function PlaylistInput({ onSubmit }: Props) {
                       </span>
 
                       <ArrowRight
-                        size={12}
-                        strokeWidth={1.75}
+                        width={12} height={12}
+                        strokeWidth={1.8}
                         aria-hidden="true"
                         className="shrink-0 text-ghost transition-all duration-200 ease-swiss group-hover:translate-x-0.5 group-hover:text-accent"
                       />
