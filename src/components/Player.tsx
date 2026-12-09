@@ -7,7 +7,7 @@ import ProgressBar from './ProgressBar';
 import Queue from './Queue';
 import ToastContainer from './Toast';
 import { useToast } from '../hooks/useToast';
-import { getThumbnail, fetchVideoMeta, shuffleArray } from '../utils/youtube';
+import { getThumbnail, fetchVideoMeta, fetchPlaylistIds, shuffleArray } from '../utils/youtube';
 import { storage } from '../utils/storage';
 
 // YouTube IFrame API player states (numeric constants avoid the UMD global issue)
@@ -53,6 +53,10 @@ export default function Player({ playlistId, onBack }: Props) {
   // Original indices in the order they actually played (unique) — the
   // current shuffle cycle. Shuffle never re-queues anything in here.
   const playedRef = useRef<number[]>([]);
+  // Full track list from /api/playlist, requested on mount so it loads
+  // alongside the player. The player alone only reports the first 200.
+  const fullListRef = useRef<Promise<string[] | null> | null>(null);
+  const initializedRef = useRef(false);
 
   // ── React state (drives UI) ───────────────────────────────────────────────
   const [videoIds, setVideoIds] = useState<string[]>([]);
@@ -159,8 +163,15 @@ export default function Player({ playlistId, onBack }: Props) {
     }
   }
 
-  // ── Init playlist from player ─────────────────────────────────────────────
-  function initPlaylist(rawIds: string[]) {
+  useEffect(() => {
+    fullListRef.current = fetchPlaylistIds(playlistId);
+  }, [playlistId]);
+
+  // ── Init playlist ─────────────────────────────────────────────────────────
+  // startId: the track the player is on right now, if known
+  function initPlaylist(rawIds: string[], startId?: string) {
+    if (initializedRef.current) return;
+    initializedRef.current = true;
     // Playlists can contain the same video more than once — keep one copy
     const ids = [...new Set(rawIds)];
     videoIdsRef.current = ids;
@@ -168,7 +179,8 @@ export default function Player({ playlistId, onBack }: Props) {
     updatePlayOrder(order);
     setVideoIds(ids);
     const rawStart = playerRef.current?.getPlaylistIndex?.() ?? 0;
-    const startIdx = Math.max(0, ids.indexOf(rawIds[rawStart] ?? ids[0]));
+    const startFrom = startId && ids.includes(startId) ? startId : (rawIds[rawStart] ?? ids[0]);
+    const startIdx = Math.max(0, ids.indexOf(startFrom));
     expectedIdRef.current = ids[startIdx];
     playedRef.current = [startIdx];
     if (shuffleRef.current) {
@@ -191,11 +203,24 @@ export default function Player({ playlistId, onBack }: Props) {
     }
   }
 
+  // Prefer the full list from the API; fall back to the player's (max 200)
+  async function loadPlaylist() {
+    const full = await (fullListRef.current ?? fetchPlaylistIds(playlistId));
+    if (full) {
+      const player = playerRef.current;
+      const native = player?.getPlaylist?.() ?? [];
+      const current = native[player?.getPlaylistIndex?.() ?? -1] || player?.getVideoData?.()?.video_id;
+      initPlaylist(full, current || undefined);
+    } else {
+      tryGetPlaylist();
+    }
+  }
+
   // ── YouTube player event handlers ─────────────────────────────────────────
   function handleReady(event: { target: YTPlayer }) {
     playerRef.current = event.target;
     playerRef.current.setVolume(storage.getVolume());
-    setTimeout(() => tryGetPlaylist(), 600);
+    setTimeout(() => loadPlaylist(), 600);
   }
 
   function handleStateChange(event: { data: number; target: YTPlayer }) {

@@ -43,6 +43,19 @@ export async function fetchPlaylistMeta(
   }
 }
 
+// Full playlist (past the IFrame player's 200-item cap) via /api/playlist.
+// Returns null when the endpoint is unavailable, so callers can fall back.
+export async function fetchPlaylistIds(playlistId: string): Promise<string[] | null> {
+  try {
+    const res = await fetch(`/api/playlist?id=${encodeURIComponent(playlistId)}`);
+    if (!res.ok) return null;
+    const { ids } = await res.json();
+    return Array.isArray(ids) && ids.length > 0 ? ids : null;
+  } catch {
+    return null;
+  }
+}
+
 export function shuffleArray<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
