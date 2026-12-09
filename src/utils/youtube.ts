@@ -43,14 +43,20 @@ export async function fetchPlaylistMeta(
   }
 }
 
-// Full playlist (past the IFrame player's 200-item cap) via /api/playlist.
-// Returns null when the endpoint is unavailable, so callers can fall back.
-export async function fetchPlaylistIds(playlistId: string): Promise<string[] | null> {
+export interface FullPlaylist {
+  ids: string[];
+  meta: Record<string, { title: string; author: string }>;
+}
+
+// Full playlist (past the IFrame player's 200-item cap) with every title,
+// via /api/playlist. Null when the endpoint is unavailable, so callers can fall back.
+export async function fetchPlaylist(playlistId: string): Promise<FullPlaylist | null> {
   try {
     const res = await fetch(`/api/playlist?id=${encodeURIComponent(playlistId)}`);
     if (!res.ok) return null;
-    const { ids } = await res.json();
-    return Array.isArray(ids) && ids.length > 0 ? ids : null;
+    const { ids, meta } = await res.json();
+    if (!Array.isArray(ids) || ids.length === 0) return null;
+    return { ids, meta: meta && typeof meta === 'object' ? meta : {} };
   } catch {
     return null;
   }

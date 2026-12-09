@@ -7,7 +7,7 @@ import ProgressBar from './ProgressBar';
 import Queue from './Queue';
 import ToastContainer from './Toast';
 import { useToast } from '../hooks/useToast';
-import { getThumbnail, fetchVideoMeta, fetchPlaylistIds, shuffleArray } from '../utils/youtube';
+import { getThumbnail, fetchVideoMeta, fetchPlaylist, shuffleArray, type FullPlaylist } from '../utils/youtube';
 import { storage } from '../utils/storage';
 
 // YouTube IFrame API player states (numeric constants avoid the UMD global issue)
@@ -55,7 +55,7 @@ export default function Player({ playlistId, onBack }: Props) {
   const playedRef = useRef<number[]>([]);
   // Full track list from /api/playlist, requested on mount so it loads
   // alongside the player. The player alone only reports the first 200.
-  const fullListRef = useRef<Promise<string[] | null> | null>(null);
+  const fullListRef = useRef<Promise<FullPlaylist | null> | null>(null);
   const initializedRef = useRef(false);
 
   // ── React state (drives UI) ───────────────────────────────────────────────
@@ -101,6 +101,7 @@ export default function Player({ playlistId, onBack }: Props) {
     for (const id of toFetch) {
       fetchVideoMeta(id).then(m => {
         if (m) setMeta(prev => new Map(prev).set(id, m));
+        else fetchedRef.current.delete(id); // let a later prefetch retry it
       });
     }
   }
@@ -164,7 +165,7 @@ export default function Player({ playlistId, onBack }: Props) {
   }
 
   useEffect(() => {
-    fullListRef.current = fetchPlaylistIds(playlistId);
+    fullListRef.current = fetchPlaylist(playlistId);
   }, [playlistId]);
 
   // ── Init playlist ─────────────────────────────────────────────────────────
@@ -205,12 +206,20 @@ export default function Player({ playlistId, onBack }: Props) {
 
   // Prefer the full list from the API; fall back to the player's (max 200)
   async function loadPlaylist() {
-    const full = await (fullListRef.current ?? fetchPlaylistIds(playlistId));
+    const full = await (fullListRef.current ?? fetchPlaylist(playlistId));
     if (full) {
+      // Titles for the whole queue arrive with the list itself
+      const entries = Object.entries(full.meta);
+      for (const [id] of entries) fetchedRef.current.add(id);
+      setMeta(prev => {
+        const next = new Map(prev);
+        for (const [id, m] of entries) if (!next.has(id)) next.set(id, m);
+        return next;
+      });
       const player = playerRef.current;
       const native = player?.getPlaylist?.() ?? [];
       const current = native[player?.getPlaylistIndex?.() ?? -1] || player?.getVideoData?.()?.video_id;
-      initPlaylist(full, current || undefined);
+      initPlaylist(full.ids, current || undefined);
     } else {
       tryGetPlaylist();
     }
