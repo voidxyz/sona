@@ -175,14 +175,14 @@ export default function PlaylistInput({ onSubmit }: Props) {
 
       {/* ── bottom meta strip ──────────────────────────────────────────────── */}
       <footer className="flex items-center justify-between border-t border-line px-4 py-3 sm:px-6">
-        <ol className="flex gap-4">
-          {['Paste', 'Play', 'Queue'].map((step, i) => (
-            <li key={step} className="label">
-              <span className="mr-1.5 text-ghost">{String(i + 1).padStart(2, '0')}</span>
-              {step}
-            </li>
-          ))}
-        </ol>
+        <a
+          href="https://oxyn.cc"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="label transition-colors duration-200 ease-swiss hover:text-accent"
+        >
+          <span className="text-ghost">made by</span> oxyn.cc
+        </a>
         <span className="label hidden sm:inline">Local only</span>
       </footer>
     </div>
