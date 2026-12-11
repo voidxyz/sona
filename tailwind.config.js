@@ -17,17 +17,20 @@ export default {
         'accent-dim': 'var(--accent-dim)',
       },
       fontFamily: {
-        // Geist — clean Swiss grotesque, used for titles and the wordmark
-        display: ['Geist', 'Helvetica Neue', 'Helvetica', 'sans-serif'],
-        // Geist Mono — every label, counter, timecode and control legend
-        mono: ['Geist Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        // Geist — the wordmark only. Loaded as a "sona"-only subset.
+        logo: ['Geist', 'Helvetica Neue', 'Helvetica', 'sans-serif'],
+        // Iosevka Aile — quiet technical sans for titles and track names
+        display: ['Iosevka Aile', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Departure Mono — pixel mono for every label, counter, timecode and
+        // control legend. Drawn on an 11px grid, so sizes stay at 11px steps.
+        mono: ['Departure Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       fontSize: {
-        micro: ['0.5625rem', { lineHeight: '1', letterSpacing: '0.16em' }],
-        meta: ['0.625rem', { lineHeight: '1.2', letterSpacing: '0.06em' }],
+        micro: ['0.6875rem', { lineHeight: '1', letterSpacing: '0.08em' }],
+        meta: ['0.6875rem', { lineHeight: '1.3', letterSpacing: '0.02em' }],
       },
       letterSpacing: {
-        label: '0.16em',
+        label: '0.08em',
         wide: '0.06em',
       },
       borderRadius: {

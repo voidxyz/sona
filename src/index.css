@@ -58,6 +58,32 @@
   box-sizing: border-box;
 }
 
+/* Iosevka Aile, self-hosted and subset to Latin (the full files are ~1.2 MB
+   each). OFL, see assets/fonts/OFL-iosevka.txt. */
+@font-face {
+  font-family: 'Iosevka Aile';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/iosevka-aile-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Iosevka Aile';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/iosevka-aile-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Iosevka Aile';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./assets/fonts/iosevka-aile-600.woff2') format('woff2');
+}
+
 html {
   -webkit-text-size-adjust: 100%;
 }
@@ -66,8 +92,10 @@ body {
   margin: 0;
   background: var(--ink);
   color: var(--paper);
-  font-family: 'Geist', 'Helvetica Neue', Helvetica, sans-serif;
+  font-family: 'Iosevka Aile', ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: 'tnum' 1;
+  /* Departure Mono ships one weight: never fake-bold the pixel grid */
+  font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

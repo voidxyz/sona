@@ -448,7 +448,7 @@ export default function Player({ playlistId, onBack }: Props) {
           </span>
         </button>
 
-        <span className="font-display text-xs font-semibold tracking-[-0.03em] text-faint">
+        <span className="font-logo text-xs font-semibold tracking-[-0.03em] text-faint">
           son<span className="text-accent-dim">a</span>
         </span>
       </header>

@@ -62,7 +62,7 @@ export default function PlaylistInput({ onSubmit }: Props) {
         >
           <motion.h1
             variants={rise}
-            className="font-display text-[clamp(3.25rem,14vw,5rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-paper"
+            className="font-logo text-[clamp(3.25rem,14vw,5rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-paper"
           >
             son<span className="text-accent">a</span>
           </motion.h1>
@@ -93,7 +93,7 @@ export default function PlaylistInput({ onSubmit }: Props) {
               autoComplete="url"
               aria-invalid={!!error}
               aria-describedby={error ? 'playlist-error' : undefined}
-              className="mt-1.5 w-full border-b border-line-strong bg-transparent py-2.5 font-mono text-base text-paper caret-accent sm:text-[0.75rem]
+              className="mt-1.5 w-full border-b border-line-strong bg-transparent py-2.5 font-mono text-base text-paper caret-accent sm:text-[0.6875rem]
                          outline-none transition-colors duration-200 placeholder:text-ghost
                          hover:border-faint focus:border-accent"
             />
